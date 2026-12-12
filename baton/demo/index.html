@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baton demo</title>
+<meta name="claude:search" content="A clickable phone demo of Baton, a meet-day app for a junior athletics club. Try it as a parent, an athlete, a new family or the team manager: see children's details, approve families, keep the athlete register, invite logins and view the app as someone else. Black and gold mobile app screens with a bottom tab bar, filled with sample data.">
+<meta name="theme-color" content="#111111">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--brand:#111111;--on-brand:#fff;--accent:#EBC54D;--on-accent:#111;--accent-ink:#7A5D00;--accent-soft:#FCF5DD;--ink:#1b1f24;--muted:#5f6b7a;--line:#e3e7ec;--surface:#f7f7f5;--red:#b42318;--green:#1f7a3f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#111;color:var(--ink);font:16px/1.5 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+a,button,input,select,summary,label{touch-action:manipulation}
+#phone{position:relative;height:100%;max-width:440px;margin:0 auto;background:var(--surface);display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:600px) and (min-height:700px){
+  body{display:flex;align-items:center;justify-content:center;gap:48px;padding:24px;background:radial-gradient(circle at 30% 20%,#2a2a2a,#0b0b0b 70%)}
+  #phone{height:min(880px,100%);width:410px;margin:0;border-radius:44px;border:10px solid #000;box-shadow:0 0 0 2px #333,0 40px 80px rgba(0,0,0,.6)}
+  #aside{display:block!important}
+}
+#aside{display:none;max-width:300px;color:#ddd}
+#aside h1{font-size:40px;line-height:1.05;margin:0 0 12px;color:#fff}
+#aside p{color:#bbb;font-size:15px}
+#aside .gold{color:var(--accent)}
+header.top{position:sticky;top:0;z-index:5;background:var(--brand);color:var(--on-brand);padding-top:env(safe-area-inset-top)}
+.bar{display:flex;align-items:center;gap:10px;height:56px;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.bar b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo{width:32px;height:32px;border-radius:50%;flex:none;object-fit:cover;background:#fff}
+.badge{display:inline-flex;align-items:center;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.b-accent{background:var(--accent);color:var(--on-accent)}
+.b-soft{background:var(--accent-soft);color:var(--ink)}
+.b-green{background:#dcf3e3;color:#14532d}.b-amber{background:#fdefc7;color:#78350f}.b-red{background:#fde2e0;color:#7f1d1d}.b-grey{background:#eef0f2;color:var(--muted)}
+.iconbtn{margin-left:auto;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:inherit;border-radius:50%;cursor:pointer}
+.masq{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--accent);color:var(--on-accent);padding:6px 16px;font-size:14px;font-weight:500}
+.masq button{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:rgba(255,255,255,.9);font-weight:600;cursor:pointer}
+main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:20px max(16px,env(safe-area-inset-right)) 24px max(16px,env(safe-area-inset-left))}
+main>*+*{margin-top:16px}
+main>h2{margin-top:28px}
+h1{font-size:26px;line-height:1.15;margin:0}
+h2{font-size:18px;margin:0}
+h3{font-size:18px;margin:0}
+.sub{color:var(--muted);font-size:14px;margin:4px 0 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card.hl{background:var(--accent-soft);border-color:var(--accent)}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.xs{font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.nw{white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.btn.primary{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.btn.danger{color:var(--red);border-color:#f5c2bd}
+.btn.block{width:100%}
+.btn:focus-visible,.inp:focus-visible,summary:focus-visible,.tab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.link{background:none;border:0;padding:0 4px;min-height:44px;color:var(--accent-ink);font-weight:600;text-decoration:underline;cursor:pointer;font-size:14px}
+.link.red{color:var(--red)}
+label.l{display:block;font-size:14px;font-weight:500;margin-bottom:4px}
+.inp{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 12px;font-size:16px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.full{grid-column:1/-1}
+form>*+*{margin-top:12px}
+details>summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center}
+details>summary::-webkit-details-marker{display:none}
+.divide>*+*{border-top:1px solid var(--line)}
+.li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;min-height:56px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{text-align:left;cursor:pointer}
+.stat b{display:block;font-size:30px;line-height:1.1}
+.stat span{display:block;line-height:1.3;margin-top:4px}
+.note{font-size:13px;color:var(--muted);text-align:center}
+nav.tabs{display:flex;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;border:0;background:none;color:var(--muted);font-size:11px;font-weight:500;cursor:pointer}
+.tab span{display:grid;place-items:center;width:48px;height:28px;border-radius:99px}
+.tab[aria-current=page]{color:var(--ink)}
+.tab[aria-current=page] span{background:var(--accent);color:var(--on-accent)}
+.toast{position:absolute;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));background:#111;color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;z-index:9;transition:opacity .2s}
+.start{min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom))}
+.choice{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:14px;border-radius:16px;border:1px solid var(--line);background:#fff;cursor:pointer;min-height:64px}
+.choice i{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--ink);font-style:normal}
+.code{text-align:center;font-size:28px;letter-spacing:.4em}
+.tt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:baseline}
+.tt b{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<aside id="aside">
+  <h1>Baton <span class="gold">demo</span></h1>
+  <p>Tap through the app as a parent, an athlete, a new family or the team manager. This is the phone layout families will install to their home screen.</p>
+  <p>Everything here is sample data and stays in this browser. Nothing is sent anywhere.</p>
+</aside>
+<div id="phone">
+  <div id="app" style="display:contents"><p style="padding:24px">Loading the Baton demo…</p></div>
+</div>
+<script>
+{
+const KEY = "baton-demo-v1";
+const thisYear = new Date().getFullYear();
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const uid = () => Math.random().toString(36).slice(2, 9);
+
+const LOGO = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='#111'/><circle cx='50' cy='50' r='34' fill='#EBC54D'/><rect x='22' y='44' width='56' height='12' rx='6' transform='rotate(-30 50 50)' fill='#111'/><rect x='60' y='44' width='12' height='12' rx='3' transform='rotate(-30 50 50)' fill='#fff'/></svg>`);
+
+function seed() {
+  const fam = (id, name, parents) => ({ id, name, parents, status: "approved" });
+  const a = (first, last, born, g, fam, extra = {}) => ({ id: uid(), first, last, born, g, fam, ageGroup: "U" + (thisYear - born + 1), reg: "", events: [], login: null, invite: null, ...extra });
+  return {
+    role: null, screen: "start", viewAs: null, toast: null, signin: null,
+    club: { name: "Demo Athletics Club", short: "Demo AC", primary: "#111111", accent: "#EBC54D", logo: LOGO, minAge: 12 },
+    season: { name: `${thisYear}/${String(thisYear + 1).slice(2)}`, starts: `${thisYear}-09-01`, ends: `${thisYear + 1}-03-31` },
+    families: [
+      fam("clark", "Clark family", [{ name: "Pat Clark", email: "pat@example.com" }, { name: "Sam Clark", email: "sam@example.com" }]),
+      fam("nguyen", "Nguyen family", [{ name: "Linh Nguyen", email: "linh@example.com" }]),
+      fam("obrien", "O'Brien family", [{ name: "Kate O'Brien", email: "kate@example.com" }]),
+      fam("patel", "Patel family", [{ name: "Ravi Patel", email: "ravi@example.com" }]),
+      { ...fam("smith", "Smith family", [{ name: "Bea Smith", email: "bea@example.com" }]), status: "pending" },
+    ],
+    athletes: [
+      a("Mia", "Clark", thisYear - 13, "F", "clark", { reg: "NSW-40213", events: ["100m", "Long jump", "Shot put"], login: "mia@example.com" }),
+      a("Tom", "Clark", thisYear - 10, "M", "clark", { reg: "NSW-40214", events: ["70m", "Discus"] }),
+      a("Ava", "Nguyen", thisYear - 11, "F", "nguyen", { reg: "NSW-40311", events: ["800m", "High jump"] }),
+      a("Jack", "O'Brien", thisYear - 14, "M", "obrien", { reg: "NSW-40108", events: ["400m", "Javelin"] }),
+      a("Isla", "O'Brien", thisYear - 9, "F", "obrien", { events: ["60m", "Long jump"] }),
+      a("Arjun", "Patel", thisYear - 12, "M", "patel", { reg: "NSW-40455", events: ["1500m", "Triple jump"] }),
+      a("Leo", "Smith", thisYear - 11, "M", "smith", {}),
+      a("Zara", "Hughes", thisYear - 12, "F", null, { reg: "NSW-40502", events: ["200m", "Shot put"] }),
+    ],
+    admins: [{ name: "Team manager (you)", email: "manager@example.com", role: "Owner" }, { name: "Chris Lee", email: "chris@example.com", role: "Co-admin" }],
+    adminInvites: ["jo@example.com"],
+    partnerInvites: { clark: [] },
+    push: false, installDismissed: false,
+    newFamily: null,
+  };
+}
+
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)) || seed(); } catch { S = seed(); }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+
+// ---- colour helpers (same rules as the real app) ----
+const rgb = (h) => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+const lum = (h) => { const [r, g, b] = rgb(h).map((v) => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+const textOn = (bg) => contrast(bg, "#111111") >= contrast(bg, "#FFFFFF") ? "#111111" : "#FFFFFF";
+const hex = (a) => "#" + a.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
+const ink = (h) => { let c = rgb(h); for (let i = 0; i < 40 && contrast(hex(c), "#FFFFFF") < 4.5; i++) c = c.map((v) => v * .93); return hex(c); };
+const tint = (h, a = .18) => hex(rgb(h).map((v) => 255 - (255 - v) * a));
+function theme() {
+  const r = document.documentElement.style, c = S.club;
+  r.setProperty("--brand", c.primary); r.setProperty("--on-brand", textOn(c.primary));
+  r.setProperty("--accent", c.accent); r.setProperty("--on-accent", textOn(c.accent));
+  r.setProperty("--accent-ink", ink(c.accent)); r.setProperty("--accent-soft", tint(c.accent));
+}
+
+// ---- icons ----
+const P = {
+  home: "M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+  family: "M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M2 20c0-3 2.7-5 6-5s6 2 6 5M14 15.5c.6-.3 1.3-.5 2-.5 3.3 0 6 2 6 5",
+  settings: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1",
+  shield: "M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z",
+  grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  runner: "M13 4.5a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0M8 21l3-6 3 2v5M6 12l3-4 4 1 3 4 3 1M11 15l-1-5",
+  more: "M5 12h.01M12 12h.01M19 12h.01",
+  user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c0-4 3.6-6 8-6s8 2 8 6",
+  plus: "M12 5v14M5 12h14",
+};
+const icon = (n, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${n === "more" ? 3.5 : 1.8}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+
+// ---- derived ----
+const fam = (id) => S.families.find((f) => f.id === id);
+const kidsOf = (id) => S.athletes.filter((a) => a.fam === id).sort((a, b) => a.born - b.born);
+const ath = (id) => S.athletes.find((a) => a.id === id);
+const G = { F: "Girl", M: "Boy", X: "Other" };
+const masq = () => !!S.viewAs;
+// What the family/athlete screens are showing.
+function view() {
+  if (S.viewAs) return S.viewAs;
+  if (S.role === "parent") return { kind: "parent", id: "clark" };
+  if (S.role === "athlete") return { kind: "athlete", id: S.athletes.find((a) => a.login === "mia@example.com")?.id };
+  if (S.role === "new" && S.newFamily) return { kind: "parent", id: S.newFamily };
+  return null;
+}
+
+// ---- pieces ----
+const top = (badge) => `
+  <header class="top">
+    ${S.viewAs ? `<div class="masq"><span>Viewing as ${esc(S.viewAs.kind === "parent" ? fam(S.viewAs.id)?.name + " (parent view)" : (ath(S.viewAs.id)?.first + " " + ath(S.viewAs.id)?.last) + " (athlete view)")}. Read-only.</span><button data-act="exitViewAs">Exit</button></div>` : ""}
+    <div class="bar">
+      <img class="logo" src="${esc(S.club.logo)}" alt="">
+      <b>${esc(S.club.short || S.club.name)}</b>
+      ${badge ? `<span class="badge b-accent">${badge}</span>` : ""}
+      ${S.role === "admin" && !S.viewAs ? `<button class="iconbtn" data-go="settings" aria-label="Settings">${icon("settings", 20)}</button>` : ""}
+    </div>
+  </header>`;
+
+function tabs(items) {
+  return `<nav class="tabs">${items.map(([go, label, ic]) => `<button class="tab" data-go="${go}" ${S.screen === go || (go === "a-more" && ["a-team", "a-seasons", "a-club"].includes(S.screen)) ? 'aria-current="page"' : ""}><span>${icon(ic, 20)}</span>${label}</button>`).join("")}</nav>`;
+}
+const memberTabs = () => tabs([["home", "Home", "home"], ...(view()?.kind === "parent" ? [["family", "Family", "family"]] : []), ...(!masq() ? [["settings", "Settings", "settings"]] : []), ...(S.role === "admin" && !masq() ? [["a-dash", "Admin", "shield"]] : [])]);
+const adminTabs = () => tabs([["a-dash", "Dashboard", "grid"], ["a-families", "Families", "family"], ["a-athletes", "Athletes", "runner"], ["a-more", "More", "more"]]);
+
+function athleteCard(a, extra = "") {
+  return `<div class="card">
+    <div class="row between" style="align-items:flex-start">
+      <div><h3>${esc(a.first)} ${esc(a.last)}</h3>
+        <p class="sub" style="margin-top:2px">${G[a.g]} · born ${a.born}${a.reg ? ` · <span class="nw">Reg. ${esc(a.reg)}</span>` : ""}</p></div>
+      ${a.ageGroup ? `<span class="badge b-accent">${esc(a.ageGroup)}</span>` : ""}
+    </div>
+    ${a.events.length ? `<div class="chips">${a.events.map((e) => `<span class="badge b-soft">${esc(e)}</span>`).join("")}</div>` : ""}
+    ${extra}
+  </div>`;
+}
+
+const childFields = (a = {}, events) => `
+  <div class="grid2">
+    <div><label class="l" for="f-first">First name</label><input class="inp" id="f-first" name="first" value="${esc(a.first)}" required maxlength="60"></div>
+    <div><label class="l" for="f-last">Last name</label><input class="inp" id="f-last" name="last" value="${esc(a.last)}" required maxlength="60"></div>
+    <div><label class="l" for="f-born">Birth year</label><input class="inp" id="f-born" name="born" inputmode="numeric" pattern="[0-9]{4}" value="${esc(a.born)}" required></div>
+    <div><label class="l" for="f-g">Competes as</label><select class="inp" id="f-g" name="g" required><option value="">Choose…</option>${Object.entries(G).map(([k, v]) => `<option value="${k}" ${a.g === k ? "selected" : ""}>${v}</option>`).join("")}</select></div>
+    ${events ? `<div class="full"><label class="l" for="f-ev">Usual events (comma separated)</label><input class="inp" id="f-ev" name="events" value="${esc((a.events || []).join(", "))}" placeholder="100m, Long jump"></div>` : ""}
+  </div>`;
+
+// ---- screens ----
+const screens = {
+  start() {
+    return `<main><div class="start">
+      <div style="text-align:center"><img class="logo" src="${esc(S.club.logo)}" alt="" style="width:88px;height:88px"><h1 style="margin-top:10px">Baton</h1><p class="sub">Meet-day info for club families</p></div>
+      <p class="small" style="margin:6px 0 0;font-weight:600">Try the demo as…</p>
+      ${[["parent", "family", "A parent", "Pat, Clark family: two children"],
+         ["athlete", "runner", "An athlete", "Mia, 13, with her own login"],
+         ["new", "plus", "A new family", "Sign up and wait for approval"],
+         ["admin", "shield", "The team manager", "Approvals, athlete register, view-as"]]
+        .map(([r, ic, t, s]) => `<button class="choice" data-role="${r}"><i>${icon(ic, 20)}</i><span><b>${t}</b><br><span class="small muted">${s}</span></span></button>`).join("")}
+      <button class="link" data-go="signin" style="align-self:center">See the sign-in screen</button>
+      <p class="note">Demo with sample families. Changes stay in this browser. <button class="link" data-act="reset" style="font-size:13px;min-height:32px">Reset demo</button></p>
+    </div></main>`;
+  },
+  signin() {
+    const s = S.signin || { step: "email", email: "" };
+    return `<main><div class="start">
+      <div style="text-align:center"><img class="logo" src="${esc(S.club.logo)}" alt="" style="width:88px;height:88px"><h1 style="margin-top:10px">Baton</h1><p class="sub">Meet-day info for club families</p></div>
+      ${s.step === "email" ? `<form class="card" data-form="signinEmail">
+        <div><label class="l" for="si-email">Your email</label><input class="inp" id="si-email" name="email" type="email" required autocomplete="email" value="${esc(s.email)}"></div>
+        <button class="btn primary block">Email me a sign-in code</button>
+        <p class="xs muted">No password needed. We'll email you a 6-digit code.</p></form>`
+      : `<form class="card" data-form="signinCode">
+        <p class="small">We sent a code to <b>${esc(s.email)}</b>. It may take a minute, and check your junk folder.</p>
+        <div><label class="l" for="si-code">6-digit code</label><input class="inp code" id="si-code" name="code" inputmode="numeric" pattern="[0-9]{6}" required autocomplete="one-time-code" placeholder="••••••"></div>
+        <button class="btn primary block">Sign in</button>
+        <button type="button" class="btn block" data-act="signinBack">Use a different email</button>
+        <p class="xs muted">Demo: any 6 digits work.</p></form>`}
+      <button class="link" data-go="start" style="align-self:center">Back to demo roles</button>
+    </div></main>`;
+  },
+  welcome() {
+    const n = S.draftKids || [{}];
+    return `${top()}<main>
+      <div class="row"><img class="logo" src="${esc(S.club.logo)}" alt="" style="width:52px;height:52px"><div><h1>Welcome to Baton</h1><p class="sub" style="margin:0">${esc(S.club.name)}</p></div></div>
+      <div class="card small"><p style="margin:0"><b>Second parent or carer?</b> Ask the parent who set up your family to invite you.</p><p style="margin:8px 0 0"><b>Athlete?</b> Ask a parent to give you your own login.</p></div>
+      <form class="card" data-form="createFamily">
+        <h2>Set up your family</h2>
+        <div><label class="l" for="w-fam">Family name</label><input class="inp" id="w-fam" name="family" placeholder="e.g. Brown family" required maxlength="80"></div>
+        ${n.map((k, i) => `<fieldset style="border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px"><legend class="small" style="font-weight:600;padding:0 4px">Child ${i + 1}</legend>${childFields(k).replace(/id="f-/g, `id="k${i}-`).replace(/for="f-/g, `for="k${i}-`).replace(/name="/g, `name="k${i}-`)}</fieldset>`).join("")}
+        ${n.length < 6 ? `<button type="button" class="btn block" data-act="addDraftKid">+ Add another child</button>` : ""}
+        <p class="xs muted">We only ask for what the club needs for meets: names, birth year and the category your child competes in. An admin approves your family once per season.</p>
+        <button class="btn primary block">Send to club for approval</button>
+      </form>
+      <button class="link" data-act="switchRole">Switch demo role</button>
+    </main>`;
+  },
+  pending() {
+    const f = fam(S.newFamily);
+    const ok = f?.status === "approved", rej = f?.status === "rejected";
+    if (ok) { S.screen = "home"; return screens.home(); }
+    return `<main><div class="start" style="text-align:center;align-items:center">
+      <img class="logo" src="${esc(S.club.logo)}" alt="" style="width:80px;height:80px">
+      <h1>${rej ? "Not approved this season" : "Waiting for approval"}</h1>
+      <p class="muted">${rej ? `The club hasn't approved ${esc(f?.name)} for this season. Please contact the team manager.` : `Thanks. A club admin will approve ${esc(f?.name)} shortly. You'll be able to sign in to the full app once they do.`}</p>
+      <div class="card small" style="text-align:left"><b>Demo tip:</b> switch to the team manager, approve ${esc(f?.name)} on the dashboard, then switch back.</div>
+      <button class="btn primary" data-act="switchTo" data-role="admin">Switch to team manager</button>
+      <button class="link" data-act="switchRole">Switch demo role</button>
+    </div></main>`;
+  },
+  home() {
+    const v = view(); if (!v) return screens.start();
+    const list = v.kind === "parent" ? kidsOf(v.id) : [ath(v.id)].filter(Boolean);
+    const title = v.kind === "parent" ? fam(v.id)?.name : `${list[0]?.first} ${list[0]?.last}`;
+    const first = list.find((a) => a.events.length) || list[0];
+    return `${top()}<main>
+      <div><h1>${esc(title)}</h1><p class="sub">${v.kind === "athlete" ? "Athlete view" : "Your athletes"}</p></div>
+      ${!masq() && !S.installDismissed ? `<div class="card row" style="align-items:flex-start;border-color:var(--accent)">
+        <img src="${esc(S.club.logo)}" alt="" style="width:44px;height:44px;border-radius:12px;flex:none">
+        <div style="flex:1" class="small"><b>Add Baton to your home screen</b><p style="margin:4px 0 0">On iPhone tap <b>Share</b>, then <b>Add to Home Screen</b>. On Android tap <b>Install</b>. It opens like an app and can send meet reminders.</p></div>
+        <button class="iconbtn" style="margin:-10px -10px 0 0;font-size:22px" data-act="dismissInstall" aria-label="Dismiss">×</button></div>` : ""}
+      <section class="card hl">
+        <div class="row between"><h2>Next meet</h2><span class="badge b-grey">Coming in stage 2</span></div>
+        <p class="small muted" style="margin:6px 0 10px">Preview: once the team manager publishes a meet, ${v.kind === "athlete" ? "your" : "each child's"} events and times appear here, with a reminder 30 minutes before each one.</p>
+        ${first ? `<div class="tt small">${first.events.slice(0, 3).map((e, i) => `<b>${["9:40 am", "11:15 am", "1:30 pm"][i]}</b><span>${esc(first.first)}: ${esc(e)}</span>`).join("")}</div>` : ""}
+      </section>
+      ${list.map((a) => athleteCard(a)).join("") || `<p class="muted small">No athletes yet.</p>`}
+    </main>${memberTabs()}`;
+  },
+  family() {
+    const v = view(); if (v?.kind !== "parent") return screens.home();
+    const f = fam(v.id), ro = masq();
+    const invites = S.partnerInvites[f.id] || [];
+    return `${top()}<main>
+      <div><h1>${esc(f.name)}</h1>${ro ? `<p class="sub">Read-only while viewing as this family</p>` : ""}</div>
+      ${!ro ? `<form class="card row" data-form="renameFamily" style="align-items:flex-end"><div style="flex:1"><label class="l" for="fm-name">Family name</label><input class="inp" id="fm-name" name="name" value="${esc(f.name)}" required></div><button class="btn">Save</button></form>` : ""}
+      <h2>Children</h2>
+      ${kidsOf(f.id).map((a) => {
+        const old = thisYear - a.born >= S.club.minAge;
+        const login = a.login ? `<span>${esc(a.login)}</span>${!ro ? ` <button class="link red" data-act="revokeLogin" data-id="${a.id}">Remove</button>` : ""}`
+          : a.invite ? `<span>invited ${esc(a.invite)} (waiting for first sign-in)</span>${!ro ? ` <button class="link red" data-act="revokeLogin" data-id="${a.id}">Cancel</button>` : ""}`
+          : !old ? `<span class="muted">available from age ${S.club.minAge}</span>`
+          : ro ? `<span class="muted">none</span>`
+          : `<form class="row" data-form="inviteAthlete" data-id="${a.id}" style="margin-top:8px"><input class="inp" name="email" type="email" required placeholder="${esc(a.first)}'s email" aria-label="${esc(a.first)}'s email"><button class="btn">Invite</button></form>`;
+        return athleteCard(a, `${!ro ? `<details><summary class="small" style="color:var(--accent-ink);font-weight:600">Edit details</summary>
+            <form data-form="updateChild" data-id="${a.id}" style="margin-top:8px">${childFields(a, true).replace(/f-/g, `e${a.id}-`)}<p class="xs muted">Age group and registration number are managed by the club.</p><button class="btn primary">Save</button></form>
+            <button class="btn danger" style="margin-top:8px" data-act="removeChild" data-id="${a.id}">Remove ${esc(a.first)}</button></details>` : ""}
+          <div class="small" style="border-top:1px solid var(--line);margin-top:10px;padding-top:8px"><b>Own login: </b>${login}</div>`);
+      }).join("")}
+      ${!ro ? `<details class="card"><summary><b>+ Add a child</b></summary><form data-form="addChild" style="margin-top:8px">${childFields({}, false).replace(/f-/g, "n-")}<button class="btn primary">Add child</button></form></details>` : ""}
+      <h2>Parents and carers</h2>
+      <div class="card small divide">
+        ${f.parents.map((p, i) => `<div class="li"><span>${esc(p.name)}${!ro && i === 0 && S.role !== "admin" ? " (you)" : ""}<br><span class="muted">${esc(p.email)}</span></span></div>`).join("")}
+        ${invites.map((e) => `<div class="li"><span class="muted">${esc(e)} (invited)</span>${!ro ? `<button class="link red" data-act="cancelPartner" data-email="${esc(e)}">Cancel</button>` : ""}</div>`).join("")}
+        ${!ro ? `<form class="row" data-form="invitePartner" style="padding-top:12px"><input class="inp" name="email" type="email" required placeholder="Partner or carer's email" aria-label="Partner or carer's email"><button class="btn">Invite</button></form>` : ""}
+      </div>
+    </main>${memberTabs()}`;
+  },
+  settings() {
+    const shell = S.role === "admin" ? adminTabs() : memberTabs();
+    return `${top(S.role === "admin" ? "Admin" : "")}<main>
+      <div><h1>Settings</h1><p class="sub">${S.role === "admin" ? "manager@example.com" : S.role === "athlete" ? "mia@example.com" : "pat@example.com"}</p></div>
+      <section class="card"><h2>Notifications</h2>
+        <p class="small" style="margin:6px 0 10px">${S.push ? "On for this device." : "Get meet reminders and announcements on this device."}</p>
+        <div class="row wrap">${S.push ? `<button class="btn" data-act="testPush">Send a test</button><button class="btn" data-act="pushOff">Turn off</button>` : `<button class="btn primary" data-act="pushOn">Turn on notifications</button>`}</div>
+        <p class="xs muted" style="margin-bottom:0">On iPhone, notifications work once Baton is added to the home screen.</p></section>
+      <form class="card" data-form="saveName"><label class="l" for="s-name">Your name (shown to club admins)</label><input class="inp" id="s-name" name="name" value="${S.role === "admin" ? "Team manager" : S.role === "athlete" ? "Mia Clark" : "Pat Clark"}"><button class="btn">Save</button></form>
+      <button class="btn block" data-act="switchRole">Switch demo role</button>
+    </main>${shell}`;
+  },
+
+  // ---- admin ----
+  "a-dash"() {
+    const pend = S.families.filter((f) => f.status === "pending");
+    const appr = S.families.filter((f) => f.status === "approved");
+    const unl = S.athletes.filter((a) => !a.fam);
+    return `${top("Admin")}<main>
+      <h1>Dashboard</h1>
+      <div class="stats">
+        <button class="card stat ${pend.length ? "hl" : ""}" data-go="a-families"><b>${pend.length}</b><span class="xs muted">Waiting for approval</span></button>
+        <button class="card stat" data-go="a-families"><b>${appr.length}</b><span class="xs muted">Approved families</span></button>
+        <button class="card stat" data-go="a-athletes"><b>${S.athletes.length}</b><span class="xs muted">Athletes${unl.length ? ` (${unl.length} not linked)` : ""}</span></button>
+      </div>
+      ${pend.length ? `<h2>Waiting for approval</h2>${pend.map((f) => `<div class="card"><b>${esc(f.name)}</b>
+        <p class="small muted" style="margin:2px 0 10px">${kidsOf(f.id).map((a) => `${esc(a.first)} (${a.born})`).join(", ") || "No children listed"} · ${f.parents.map((p) => esc(p.email)).join(", ")}</p>
+        <div class="row"><button class="btn primary" data-act="approve" data-id="${f.id}">Approve</button><button class="btn danger" data-act="reject" data-id="${f.id}">Reject</button></div></div>`).join("")}` : ""}
+      <form class="card" data-form="viewAs">
+        <h2>View as a parent or athlete</h2>
+        <p class="small muted" style="margin:4px 0 0">See Baton exactly as they do. Read-only; nothing is changed or sent.</p>
+        <div class="row"><select class="inp" id="va" name="target" required><option value="">Choose…</option>
+          <optgroup label="Families (parent view)">${S.families.map((f) => `<option value="parent:${f.id}">${esc(f.name)}</option>`).join("")}</optgroup>
+          <optgroup label="Athletes (athlete view)">${S.athletes.map((a) => `<option value="athlete:${a.id}">${esc(a.first)} ${esc(a.last)}</option>`).join("")}</optgroup>
+        </select><button class="btn primary">View</button></div>
+      </form>
+    </main>${adminTabs()}`;
+  },
+  "a-families"() {
+    const order = { pending: 0, rejected: 1, approved: 2 };
+    const B = { approved: "b-green", pending: "b-amber", rejected: "b-red" };
+    return `${top("Admin")}<main>
+      <div><h1>Families</h1><p class="sub">Approve each family once per season. Approved families can join meets with the meet code.</p></div>
+      ${[...S.families].sort((a, b) => order[a.status] - order[b.status] || a.name.localeCompare(b.name)).map((f) => `<div class="card">
+        <div class="row between" style="align-items:flex-start"><div><div class="row wrap" style="gap:6px"><b>${esc(f.name)}</b><span class="badge ${B[f.status]}">${f.status}</span></div>
+          <p class="small muted" style="margin:2px 0 0">${f.parents.map((p) => esc(p.name)).join(", ")}</p></div>
+          <button class="btn" data-act="viewAs" data-target="parent:${f.id}">View as</button></div>
+        <p class="small" style="margin:8px 0">${kidsOf(f.id).map((a) => `${esc(a.first)} ${esc(a.last)} · ${a.born}${a.ageGroup ? ` · ${esc(a.ageGroup)}` : ""}`).join("<br>") || "No children"}</p>
+        <div class="row wrap">${f.status !== "approved" ? `<button class="btn primary" data-act="approve" data-id="${f.id}">Approve</button>` : ""}${f.status !== "rejected" ? `<button class="btn danger" data-act="reject" data-id="${f.id}">${f.status === "approved" ? "Revoke" : "Reject"}</button>` : ""}</div>
+      </div>`).join("")}
+    </main>${adminTabs()}`;
+  },
+  "a-athletes"() {
+    const famSel = (cur) => `<div class="full"><label class="l">Family</label><select class="inp" name="fam"><option value="">Not linked yet</option>${S.families.map((f) => `<option value="${f.id}" ${cur === f.id ? "selected" : ""}>${esc(f.name)}</option>`).join("")}</select></div>`;
+    const extra = (a = {}) => `<div class="grid2" style="margin-top:12px"><div><label class="l">Age group</label><input class="inp" name="ageGroup" value="${esc(a.ageGroup)}" placeholder="e.g. U13" maxlength="20"></div><div><label class="l">Registration no.</label><input class="inp" name="reg" value="${esc(a.reg)}" maxlength="30"></div>${famSel(a.fam)}</div>`;
+    const list = [...S.athletes].sort((a, b) => a.last.localeCompare(b.last) || a.first.localeCompare(b.first));
+    return `${top("Admin")}<main>
+      <div><h1>Athletes (${S.athletes.length})</h1><p class="sub">The club's athlete register. Add athletes before their family signs up, then link them to the family.</p></div>
+      <details class="card"><summary><b>+ Add an athlete</b></summary><form data-form="adminAthlete" style="margin-top:8px">${childFields({}, true).replace(/f-/g, "aa-")}${extra()}<button class="btn primary">Add athlete</button></form></details>
+      ${list.map((a) => `<details class="card"><summary style="flex-wrap:wrap;gap:4px 10px">
+          <b>${esc(a.first)} ${esc(a.last)}</b>${a.ageGroup ? `<span class="badge b-accent">${esc(a.ageGroup)}</span>` : ""}
+          <span class="small muted">${G[a.g]} · ${a.born}${a.reg ? ` · <span class="nw">Reg. ${esc(a.reg)}</span>` : ""}</span>
+          <span class="small" style="margin-left:auto;${a.fam ? "color:var(--muted)" : "color:#92400e;font-weight:600"}">${a.fam ? esc(fam(a.fam)?.name) : "Not linked to a family"}</span></summary>
+        <div style="border-top:1px solid var(--line);margin-top:10px;padding-top:10px">
+          ${a.events.length ? `<p class="small" style="margin:0 0 8px"><span class="muted">Usual events:</span> ${esc(a.events.join(", "))}</p>` : ""}
+          <button class="btn" data-act="viewAs" data-target="athlete:${a.id}">View as this athlete</button>
+          <form data-form="adminAthlete" data-id="${a.id}" style="margin-top:12px">${childFields(a, true).replace(/f-/g, `ae${a.id}-`)}${extra(a)}<button class="btn primary">Save</button></form>
+          <button class="link red" data-act="deleteAthlete" data-id="${a.id}">Delete athlete</button>
+        </div></details>`).join("")}
+    </main>${adminTabs()}`;
+  },
+  "a-more"() {
+    return `${top("Admin")}<main><h1>More</h1>
+      <div class="card divide" style="padding:0 16px">
+        ${[["a-team", "Admins", "Add or remove co-admins"], ["a-seasons", "Seasons", "Open a season so families can be approved"], ["a-club", "Club", "Logo, colours, athlete login age"], ["settings", "Settings", "Notifications, your name"]]
+          .map(([g, t, s]) => `<button class="li" data-go="${g}" style="width:100%;border:0;background:none;text-align:left;cursor:pointer"><span><b>${t}</b><br><span class="small muted">${s}</span></span><span class="muted" style="font-size:22px">›</span></button>`).join("")}
+      </div>
+      <button class="btn block" data-act="switchRole">Switch demo role</button>
+    </main>${adminTabs()}`;
+  },
+  "a-team"() {
+    return `${top("Admin")}<main><div><h1>Admins</h1><p class="sub">Co-admins can do everything except remove other admins.</p></div>
+      <div class="card divide" style="padding:0 16px">
+        ${S.admins.map((a, i) => `<div class="li"><span><b>${esc(a.name)}</b><br><span class="small muted">${a.role} · ${esc(a.email)}</span></span>${a.role !== "Owner" ? `<button class="link red" data-act="removeAdmin" data-i="${i}">Remove</button>` : ""}</div>`).join("")}
+        ${S.adminInvites.map((e) => `<div class="li"><span class="muted">${esc(e)} <span class="small">(invited)</span></span><button class="link red" data-act="cancelAdminInvite" data-email="${esc(e)}">Cancel</button></div>`).join("")}
+      </div>
+      <form class="card" data-form="inviteAdmin"><label class="l" for="t-email">Add a co-admin</label><div class="row"><input class="inp" id="t-email" name="email" type="email" required placeholder="Their email"><button class="btn primary">Invite</button></div>
+      <p class="xs muted">They become an admin the next time they sign in with this email.</p></form>
+    </main>${adminTabs()}`;
+  },
+  "a-seasons"() {
+    const fmt = (d) => new Date(d + "T00:00:00").toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" });
+    return `${top("Admin")}<main><div><h1>Seasons</h1><p class="sub">Families are approved once per season. When a new season starts, every family asks again on their next sign-in.</p></div>
+      <div class="card"><div class="row between"><span><b>${esc(S.season.name)}</b><br><span class="small muted">${fmt(S.season.starts)} to ${fmt(S.season.ends)}</span></span><span class="badge b-green">Current</span></div></div>
+      <form class="card" data-form="noop"><h2>Add a season</h2><div><label class="l" for="se-n">Name</label><input class="inp" id="se-n" placeholder="${thisYear + 1}/${String(thisYear + 2).slice(2)}"></div>
+      <div class="grid2"><div><label class="l" for="se-s">Starts</label><input class="inp" id="se-s" type="date"></div><div><label class="l" for="se-e">Ends</label><input class="inp" id="se-e" type="date"></div></div><button class="btn primary">Add season</button></form>
+    </main>${adminTabs()}`;
+  },
+  "a-club"() {
+    const c = S.club;
+    return `${top("Admin")}<main><div><h1>Club</h1><p class="sub">Your logo and colours set the look of Baton for every family.</p></div>
+      <section class="card"><h2>Logo</h2><div class="row" style="margin-top:10px"><img class="logo" src="${esc(c.logo)}" alt="" style="width:72px;height:72px">
+        <div style="flex:1"><label class="btn" for="c-logo">Upload logo</label><input id="c-logo" type="file" accept="image/png,image/jpeg,image/webp" data-act="logo" style="position:absolute;opacity:0;width:1px;height:1px"></div></div>
+        <p class="xs muted">PNG, JPG or WebP, square, at least 512 × 512 px. Shown as a circle.</p>
+        ${c.logo !== LOGO ? `<button class="link" data-act="resetLogo">Go back to the default logo</button>` : ""}</section>
+      <form class="card" data-form="saveClub"><h2>Details and colours</h2>
+        <div><label class="l" for="c-name">Club name</label><input class="inp" id="c-name" name="name" value="${esc(c.name)}" required></div>
+        <div><label class="l" for="c-short">Short name (phone header)</label><input class="inp" id="c-short" name="short" value="${esc(c.short)}" maxlength="24"></div>
+        <div class="grid2">
+          <div><label class="l" for="c-p">Main colour</label><input class="inp" id="c-p" name="primary" type="color" value="${c.primary}" style="padding:4px"><p class="xs muted" style="margin:4px 0 0">Top bar, main buttons</p></div>
+          <div><label class="l" for="c-a">Accent colour</label><input class="inp" id="c-a" name="accent" type="color" value="${c.accent}" style="padding:4px"><p class="xs muted" style="margin:4px 0 0">Highlights, badges</p></div>
+        </div>
+        <div><label class="l" for="c-age">Minimum age for an athlete's own login</label><input class="inp" id="c-age" name="minAge" type="number" min="8" max="18" value="${c.minAge}" style="width:110px"></div>
+        <button class="btn primary">Save</button>
+      </form>
+    </main>${adminTabs()}`;
+  },
+};
+
+// ---- render ----
+const app = document.getElementById("app");
+function render() {
+  theme();
+  const fn = screens[S.screen] || screens.start;
+  const scroll = app.querySelector("main")?.scrollTop ?? 0;
+  const keep = S.keepScroll; S.keepScroll = false;
+  app.innerHTML = fn() + (S.toast ? `<div class="toast" role="status">${esc(S.toast)}</div>` : "");
+  const m = app.querySelector("main"); if (m && keep) m.scrollTop = scroll;
+  if (S.toast) { const t = S.toast; setTimeout(() => { if (S.toast === t) { S.toast = null; app.querySelector(".toast")?.remove(); } }, 2600); }
+  save();
+}
+const toast = (t) => { S.toast = t; S.keepScroll = true; };
+const go = (s) => { S.screen = s; render(); app.querySelector("main")?.scrollTo(0, 0); };
+
+function readChild(fd, p) {
+  const first = (fd.get(p + "first") || "").trim(), last = (fd.get(p + "last") || "").trim(), born = Number(fd.get(p + "born")), g = fd.get(p + "g");
+  if (!first || !last) throw "Each child needs a first and last name";
+  if (!(born >= thisYear - 25 && born <= thisYear - 3)) throw `Birth year for ${first} doesn't look right`;
+  if (!G[g]) throw `Choose a category for ${first}`;
+  return { first, last, born, g };
+}
+const evs = (s) => String(s || "").split(",").map((x) => x.trim()).filter(Boolean).slice(0, 30);
+
+const acts = {
+  reset() { S = seed(); go("start"); },
+  switchRole() { S.viewAs = null; go("start"); },
+  switchTo(el) { S.viewAs = null; S.role = el.dataset.role; go("a-dash"); },
+  signinBack() { S.signin = { step: "email", email: S.signin?.email || "" }; render(); },
+  addDraftKid() { const fd = new FormData(app.querySelector("form")); S.draftKids = (S.draftKids || [{}]).map((_, i) => ({ first: fd.get(`k${i}-first`), last: fd.get(`k${i}-last`), born: fd.get(`k${i}-born`), g: fd.get(`k${i}-g`) })); S.draftKids.push({ last: S.draftKids[0]?.last || "" }); S.keepScroll = true; render(); },
+  dismissInstall() { S.installDismissed = true; render(); },
+  exitViewAs() { S.viewAs = null; go("a-dash"); },
+  viewAs(el) { const [kind, id] = el.dataset.target.split(":"); S.viewAs = { kind, id }; go("home"); },
+  approve(el) { fam(el.dataset.id).status = "approved"; toast("Approved"); render(); },
+  reject(el) { fam(el.dataset.id).status = "rejected"; toast("Rejected"); render(); },
+  removeChild(el) { const a = ath(el.dataset.id); S.athletes = S.athletes.filter((x) => x !== a); toast(`${a.first} removed`); render(); },
+  revokeLogin(el) { const a = ath(el.dataset.id); a.login = null; a.invite = null; toast("Login removed"); render(); },
+  cancelPartner(el) { const f = view().id; S.partnerInvites[f] = (S.partnerInvites[f] || []).filter((e) => e !== el.dataset.email); toast("Invite cancelled"); render(); },
+  deleteAthlete(el) { S.athletes = S.athletes.filter((a) => a.id !== el.dataset.id); toast("Deleted"); render(); },
+  removeAdmin(el) { S.admins.splice(Number(el.dataset.i), 1); toast("Removed"); render(); },
+  cancelAdminInvite(el) { S.adminInvites = S.adminInvites.filter((e) => e !== el.dataset.email); toast("Invite cancelled"); render(); },
+  pushOn() { S.push = true; toast("Notifications on (demo)"); render(); },
+  pushOff() { S.push = false; render(); },
+  testPush() { toast("Baton: notifications are working on this device."); render(); },
+  resetLogo() { S.club.logo = LOGO; toast("Using the default logo"); render(); },
+};
+
+const forms = {
+  signinEmail(fd) { S.signin = { step: "code", email: fd.get("email") }; },
+  signinCode(fd) {
+    if (!/^\d{6}$/.test(fd.get("code"))) throw "Enter the 6-digit code";
+    const e = (S.signin.email || "").toLowerCase(); S.signin = null;
+    S.role = e.startsWith("mia") ? "athlete" : e.startsWith("manager") || e.startsWith("nat") ? "admin" : "parent";
+    S.screen = S.role === "admin" ? "a-dash" : "home";
+  },
+  createFamily(fd) {
+    const name = (fd.get("family") || "").trim(); if (!name) throw "Enter a family name";
+    const n = (S.draftKids || [{}]).length, kids = [];
+    for (let i = 0; i < n; i++) kids.push(readChild(fd, `k${i}-`));
+    const id = uid();
+    S.families.push({ id, name, parents: [{ name: "You", email: "you@example.com" }], status: "pending" });
+    kids.forEach((k) => S.athletes.push({ id: uid(), ...k, fam: id, ageGroup: "", reg: "", events: [], login: null, invite: null }));
+    S.newFamily = id; S.draftKids = null; S.screen = "pending";
+  },
+  renameFamily(fd) { fam(view().id).name = fd.get("name").trim(); toast("Saved"); },
+  updateChild(fd, f) { const a = ath(f.dataset.id), p = `e${a.id}-`; Object.assign(a, readChild(fd, p), { events: evs(fd.get(p + "events")) }); toast("Saved"); },
+  addChild(fd) { const k = readChild(fd, "n-"); S.athletes.push({ id: uid(), ...k, fam: view().id, ageGroup: "", reg: "", events: [], login: null, invite: null }); toast(`${k.first} added`); },
+  inviteAthlete(fd, f) { ath(f.dataset.id).invite = fd.get("email").toLowerCase(); toast("Invited. They sign in with that email."); },
+  invitePartner(fd) { const f = view().id; (S.partnerInvites[f] ||= []).push(fd.get("email").toLowerCase()); toast("Invited. Ask them to sign in with that email."); },
+  viewAs(fd) { const [kind, id] = fd.get("target").split(":"); S.viewAs = { kind, id }; S.screen = "home"; },
+  adminAthlete(fd, f) {
+    const id = f.dataset.id, p = id ? `ae${id}-` : "aa-";
+    const data = { ...readChild(fd, p), events: evs(fd.get(p + "events")), ageGroup: fd.get("ageGroup").trim(), reg: fd.get("reg").trim(), fam: fd.get("fam") || null };
+    if (id) { Object.assign(ath(id), data); toast("Saved"); } else { S.athletes.push({ id: uid(), login: null, invite: null, ...data }); toast(`${data.first} added`); }
+  },
+  inviteAdmin(fd) { S.adminInvites.push(fd.get("email").toLowerCase()); toast("Invited"); },
+  saveClub(fd) {
+    const age = Number(fd.get("minAge")); if (!(age >= 8 && age <= 18)) throw "Minimum age must be 8 to 18";
+    Object.assign(S.club, { name: fd.get("name").trim(), short: fd.get("short").trim(), primary: fd.get("primary").toUpperCase(), accent: fd.get("accent").toUpperCase(), minAge: age });
+    toast("Saved: the whole app uses the new colours");
+  },
+  saveName() { toast("Saved"); },
+  noop() { toast("Demo: seasons are fixed in this preview"); },
+};
+
+app.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-go],[data-act],[data-role]");
+  if (!el || el.tagName === "INPUT") return;
+  if (el.dataset.go) { if (el.dataset.go === "signin") S.signin = { step: "email", email: "" }; go(el.dataset.go); return; }
+  if (el.dataset.act) { e.preventDefault(); acts[el.dataset.act]?.(el); return; }
+  if (el.dataset.role) {
+    S.role = el.dataset.role; S.viewAs = null;
+    if (S.role === "new") { S.newFamily ? go(fam(S.newFamily)?.status === "approved" ? "home" : "pending") : (S.draftKids = [{}], go("welcome")); }
+    else go(S.role === "admin" ? "a-dash" : "home");
+  }
+});
+app.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = e.target;
+  try { forms[f.dataset.form]?.(new FormData(f), f); S.keepScroll = !["viewAs", "createFamily", "signinCode"].includes(f.dataset.form); render(); }
+  catch (err) { toast(typeof err === "string" ? err : "Something went wrong"); render(); }
+});
+app.addEventListener("change", (e) => {
+  if (e.target.dataset.act !== "logo") return;
+  const file = e.target.files?.[0]; if (!file) return;
+  if (!/^image\/(png|jpeg|webp)$/.test(file.type)) { toast("Use a PNG, JPG or WebP image"); render(); return; }
+  const r = new FileReader();
+  r.onload = () => { S.club.logo = r.result; toast("Logo updated"); render(); };
+  r.readAsDataURL(file);
+});
+
+render();
+}
+</script>
+</body>
+</html>
