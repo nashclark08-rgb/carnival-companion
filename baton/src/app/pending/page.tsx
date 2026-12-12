@@ -24,7 +24,7 @@ export default async function Pending() {
         </h1>
         <p className="text-muted">
           {rejected
-            ? `The club hasn't approved ${v.state.family_name ?? "your family"} for this season. Please contact the team manager.`
+            ? `The club hasn't approved ${v.state.family_name ?? "your family"} for this season. Please contact a club admin.`
             : !v.state.season_id
               ? "The club hasn't opened the new season in Baton yet. You'll get access once it does and your family is approved."
               : `Thanks. A club admin will approve ${v.state.family_name ?? "your family"} shortly. Sign in again later to check.`}

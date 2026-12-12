@@ -17,7 +17,7 @@ export default async function Home() {
       <section className="card border-accent bg-accent-soft">
         <h2 className="font-semibold">Meets</h2>
         <p className="mt-1 text-sm text-muted">
-          No meets yet. When the team manager shares a meet link or code, it will appear here with
+          No meets yet. When the club shares a meet link or code, it will appear here with
           {v.view.kind === "athlete" ? " your" : " your children's"} events and reminders.
         </p>
       </section>

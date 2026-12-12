@@ -7,7 +7,7 @@ import { signOut } from "@/app/actions/auth";
 
 export default async function Welcome() {
   const v = await getViewer();
-  // Admins without a family may set one up too (most team managers are parents).
+  // Admins without a family may set one up too (most club admins are parents).
   if (v.state.family_id || v.state.athlete_id) redirect("/");
   return (
     <ClubTheme club={v.club}>

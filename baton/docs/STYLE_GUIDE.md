@@ -76,6 +76,6 @@ On screen, `#EBC54D` is what Baton uses.
 
 ## Tone of voice
 
-Short, plain and friendly, like a good team manager: "You're on in 30 minutes: 100 m,
+Short, plain and friendly, like a good meet manager: "You're on in 30 minutes: 100 m,
 heat 2, lane 4." No jargon, no exclamation marks in alerts, and never a child's name in a
 push notification's preview text when it isn't needed.

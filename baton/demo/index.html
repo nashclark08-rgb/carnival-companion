@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Baton demo</title>
-<meta name="claude:search" content="A clickable phone demo of Baton, a meet-day app for a junior athletics club. Try it as a parent, an athlete, a new family or the team manager: see children's details, approve families, keep the athlete register, invite logins and view the app as someone else. Black and gold mobile app screens with a bottom tab bar, filled with sample data.">
+<meta name="claude:search" content="A clickable phone demo of Baton, a meet-day app for a junior athletics club. Try it as a parent, an athlete, a new family or a club admin: see children's details, approve families, keep the athlete register, invite logins and view the app as someone else. Black and gold mobile app screens with a bottom tab bar, filled with sample data.">
 <meta name="theme-color" content="#111111">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -92,7 +92,7 @@ nav.tabs{display:flex;background:rgba(255,255,255,.97);border-top:1px solid var(
 <body>
 <aside id="aside">
   <h1>Baton <span class="gold">demo</span></h1>
-  <p>Tap through the app as a parent, an athlete, a new family or the team manager. This is the phone layout families will install to their home screen.</p>
+  <p>Tap through the app as a parent, an athlete, a new family or a club admin. This is the phone layout families will install to their home screen.</p>
   <p>Everything here is sample data and stays in this browser. Nothing is sent anywhere.</p>
 </aside>
 <div id="phone">
@@ -131,7 +131,7 @@ function seed() {
       a("Leo", "Smith", thisYear - 11, "M", "smith", {}),
       a("Zara", "Hughes", thisYear - 12, "F", null, { reg: "NSW-40502", events: ["200m", "Shot put"] }),
     ],
-    admins: [{ name: "Team manager (you)", email: "manager@example.com", role: "Owner" }, { name: "Chris Lee", email: "chris@example.com", role: "Co-admin" }],
+    admins: [{ name: "Club admin (you)", email: "manager@example.com", role: "Owner" }, { name: "Chris Lee", email: "chris@example.com", role: "Co-admin" }],
     adminInvites: ["jo@example.com"],
     partnerInvites: { clark: [] },
     push: false, installDismissed: false,
@@ -235,7 +235,7 @@ const screens = {
       ${[["parent", "family", "A parent", "Pat, Clark family: two children"],
          ["athlete", "runner", "An athlete", "Mia, 13, with her own login"],
          ["new", "plus", "A new family", "Sign up and wait for approval"],
-         ["admin", "shield", "The team manager", "Approvals, athlete register, view-as"]]
+         ["admin", "shield", "A club admin", "Approvals, athlete register, view-as"]]
         .map(([r, ic, t, s]) => `<button class="choice" data-role="${r}"><i>${icon(ic, 20)}</i><span><b>${t}</b><br><span class="small muted">${s}</span></span></button>`).join("")}
       <button class="link" data-go="signin" style="align-self:center">See the sign-in screen</button>
       <p class="note">Demo with sample families. Changes stay in this browser. <button class="link" data-act="reset" style="font-size:13px;min-height:32px">Reset demo</button></p>
@@ -281,9 +281,9 @@ const screens = {
     return `<main><div class="start" style="text-align:center;align-items:center">
       <img class="logo" src="${esc(S.club.logo)}" alt="" style="width:80px;height:80px">
       <h1>${rej ? "Not approved this season" : "Waiting for approval"}</h1>
-      <p class="muted">${rej ? `The club hasn't approved ${esc(f?.name)} for this season. Please contact the team manager.` : `Thanks. A club admin will approve ${esc(f?.name)} shortly. You'll be able to sign in to the full app once they do.`}</p>
-      <div class="card small" style="text-align:left"><b>Demo tip:</b> switch to the team manager, approve ${esc(f?.name)} on the dashboard, then switch back.</div>
-      <button class="btn primary" data-act="switchTo" data-role="admin">Switch to team manager</button>
+      <p class="muted">${rej ? `The club hasn't approved ${esc(f?.name)} for this season. Please contact a club admin.` : `Thanks. A club admin will approve ${esc(f?.name)} shortly. You'll be able to sign in to the full app once they do.`}</p>
+      <div class="card small" style="text-align:left"><b>Demo tip:</b> switch to the club admin, approve ${esc(f?.name)} on the dashboard, then switch back.</div>
+      <button class="btn primary" data-act="switchTo" data-role="admin">Switch to club admin</button>
       <button class="link" data-act="switchRole">Switch demo role</button>
     </div></main>`;
   },
@@ -300,7 +300,7 @@ const screens = {
         <button class="iconbtn" style="margin:-10px -10px 0 0;font-size:22px" data-act="dismissInstall" aria-label="Dismiss">×</button></div>` : ""}
       <section class="card hl">
         <div class="row between"><h2>Next meet</h2><span class="badge b-grey">Coming in stage 2</span></div>
-        <p class="small muted" style="margin:6px 0 10px">Preview: once the team manager publishes a meet, ${v.kind === "athlete" ? "your" : "each child's"} events and times appear here, with a reminder 30 minutes before each one.</p>
+        <p class="small muted" style="margin:6px 0 10px">Preview: once the meet manager publishes the meet, ${v.kind === "athlete" ? "your" : "each child's"} events and times appear here, with a reminder 30 minutes before each one.</p>
         ${first ? `<div class="tt small">${first.events.slice(0, 3).map((e, i) => `<b>${["9:40 am", "11:15 am", "1:30 pm"][i]}</b><span>${esc(first.first)}: ${esc(e)}</span>`).join("")}</div>` : ""}
       </section>
       ${list.map((a) => athleteCard(a)).join("") || `<p class="muted small">No athletes yet.</p>`}
@@ -343,7 +343,7 @@ const screens = {
         <p class="small" style="margin:6px 0 10px">${S.push ? "On for this device." : "Get meet reminders and announcements on this device."}</p>
         <div class="row wrap">${S.push ? `<button class="btn" data-act="testPush">Send a test</button><button class="btn" data-act="pushOff">Turn off</button>` : `<button class="btn primary" data-act="pushOn">Turn on notifications</button>`}</div>
         <p class="xs muted" style="margin-bottom:0">On iPhone, notifications work once Baton is added to the home screen.</p></section>
-      <form class="card" data-form="saveName"><label class="l" for="s-name">Your name (shown to club admins)</label><input class="inp" id="s-name" name="name" value="${S.role === "admin" ? "Team manager" : S.role === "athlete" ? "Mia Clark" : "Pat Clark"}"><button class="btn">Save</button></form>
+      <form class="card" data-form="saveName"><label class="l" for="s-name">Your name (shown to club admins)</label><input class="inp" id="s-name" name="name" value="${S.role === "admin" ? "Club admin" : S.role === "athlete" ? "Mia Clark" : "Pat Clark"}"><button class="btn">Save</button></form>
       <button class="btn block" data-act="switchRole">Switch demo role</button>
     </main>${shell}`;
   },

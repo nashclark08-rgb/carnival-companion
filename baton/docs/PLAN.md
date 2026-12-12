@@ -1,8 +1,9 @@
 # Baton — plan
 
 Meet-day app for Helensburgh Athletics Club. It replaces the parent WhatsApp group for
-meet information: Nat (team manager) and co-admins publish; families receive and reply
-to Nat. WhatsApp stays for chat, and Baton gives Nat a link to post there.
+meet information: club admins and each meet's **meet manager** publish; families receive
+information, chat in the meet's group chat and message the meet manager directly.
+Baton gives admins a link to post in the existing WhatsApp group.
 
 ## Decisions so far
 
@@ -19,7 +20,13 @@ to Nat. WhatsApp stays for chat, and Baton gives Nat a link to post there.
 
 ## Roles and access
 
-- **Club admin** (Nat) and **co-admins** she adds. Admins see and manage everything in their club.
+- **Club admin** (the club owner, e.g. Nat) and **co-admins** they add. Admins see and
+  manage everything in their club.
+- **Meet manager**: allocated per meet by an admin (any admin or approved parent, one or
+  more per meet). Runs that meet: announcements, running late, scratches inbox, check-in,
+  volunteer jobs, chat moderation, and receives families' direct messages for that meet.
+  No access to club-wide settings, other meets or the athlete register. Families see
+  "Meet manager" in the app rather than a person's role title, with the name and photo.
 - **Family**: one or more parent accounts plus one or more children. A family is approved
   once per season by an admin. Unapproved families see only a "waiting for approval" page.
 - **Meet access** needs both: an approved family login AND the meet's join code. The code
@@ -53,6 +60,8 @@ clubs ─┬─ club_admins (user, role: owner | admin)
        │                 └─ athlete_accounts / athlete_invites (athlete's own login)
        ├─ meet_templates (saved meet setup, JSON)
        └─ meets ─┬─ meet_families        (family joined with code)
+                 ├─ meet_managers        (admin allocates per meet)
+                 ├─ chat_threads ── chat_messages, chat_reads
                  ├─ program_events        (name, age group, gender, round/heat, time, location)
                  │    └─ program_entries  (athlete name, club, lane/bib → optional link to athletes)
                  ├─ follows               (family follows a public program athlete)
@@ -147,26 +156,36 @@ Each stage ends deployable and usable.
 
 Agreed with the owner; to be built in the stages noted.
 
-1. **Chat** (stage 4). Parents can chat in the app, which changes the original "parents
-   can't post to everyone" rule, so chat is an admin toggle per meet (and club-wide).
+1. **Chat** (stage 4). Two kinds, both switchable per meet by an admin:
+   - **Meet group chat**: everyone with access to the meet (approved families, athletes
+     with their own login if the athlete toggle allows, admins, meet managers).
+   - **Direct messages to the meet manager(s)**: a family or athlete messages "Meet
+     manager" privately; every meet manager of that meet and the club admins see the
+     thread. No family-to-family private messages.
    - Unread messages show a **red dot / count on the home-screen app icon** (App Badging
      API: iPhone 16.4+ when installed to the home screen, Android Chrome), set when a
      push arrives and cleared when read.
    - Read vs unread is clear in the app: unread threads in bold with a dot, and a
      "new messages" divider. Per-person read markers (`chat_reads.last_read_at`).
-   - Admins can delete messages and mute a person. Messages expire with the meet archive
-     unless kept. Data: `chat_threads`, `chat_messages`, `chat_reads`. Realtime via
-     Supabase Realtime.
+   - Meet managers and admins can delete messages and mute a person. Chat becomes
+     read-only when the meet is archived. Data: `meet_managers`, `chat_threads`
+     (kind: group | direct, family_id for direct), `chat_messages`, `chat_reads`.
+     Realtime via Supabase Realtime.
 2. **Photo approval is a toggle** (stage 5). Admin setting "Tagged families must approve
    photos", **off by default**. Off: a parent uploads, tagging is optional, and approved
    club families see it straight away (like WhatsApp, but club-only). On: the original
    rule (hidden until every tagged child's family approves). Either way, a family can ask
    for a photo of their child to be taken down, and admins can remove any photo.
-3. **Profiles with a photo** (stage 1b, next). Each parent fills in a profile at sign-up:
-   name, optional mobile number (shown only to admins and to families they arrange
-   lifts or swaps with) and an optional profile photo. The thumbnail appears everywhere
-   that person shows up: chat, volunteer lists, lift offers, admin lists. Photos are
-   stored privately and visible to approved club families only.
+3. **Profiles with a photo** (stage 1b, next), for **parents and athletes**.
+   - Parents: name, optional mobile number (shown only to admins, meet managers and
+     families they arrange lifts or swaps with) and an optional profile photo.
+   - Athletes: optional profile photo, added by a parent, or by the athlete if they have
+     their own login (a parent can remove or replace it).
+   - The thumbnail follows the person through the app: chat, timetables, volunteer lists,
+     lift offers, admin lists. Initials on a club-colour circle when there's no photo.
+   - Stored in a private bucket, cropped square and shrunk to 256 px on upload (no
+     location or camera data kept), visible to approved club families only via
+     short-lived links. Children's photos follow the club photo policy.
 
 ## Open questions (defaults used until answered)
 
