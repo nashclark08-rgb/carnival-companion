@@ -99,11 +99,33 @@ Notes:
   can't be joined. Snapshots are written per child and families are notified. An admin
   can reinstate.
 
+## Security and encryption
+
+- **In transit**: everything over HTTPS/TLS (app on Vercel, database and storage on Supabase).
+- **At rest**: Supabase encrypts the database, backups and file storage with AES-256.
+  Database in the Sydney region, so the data stays in Australia.
+- **Photos**: private storage bucket, never public URLs. Viewers get signed links that
+  expire after a few minutes, issued only after the access rules pass.
+- **Push notifications**: encrypted end to end per the Web Push standard; Apple and Google
+  relay them but cannot read them. Push text is kept short and generic where it concerns a
+  child (e.g. "New photo awaiting your approval", not names).
+- **Not end-to-end encrypted**: club admins and the server must read the data (names,
+  events, results) to run the app. This is standard for club software and matches what the
+  club already holds in its registration systems.
+- **Minimal data**: no dates of birth (birth year only), addresses, phone numbers, medical
+  or payment details. The most sensitive items are children's names with photos, which is
+  why photos need every tagged child's family to approve them.
+- **Access**: enforced in the database (row-level security) and covered by automated tests,
+  so a bug in a screen can't leak another family's data. The service key that bypasses
+  these rules is used only server-side, for sending notifications and scheduled jobs.
+- **Optional extra**: registration numbers could additionally be encrypted per column with
+  Supabase Vault. They aren't sensitive enough to need it yet.
+
 ## Stages
 
 Each stage ends deployable and usable.
 
-1. **Foundation**: project scaffold, database schema + RLS, email-code login, club setup,
+1. **Foundation** (done): project scaffold, database schema + RLS, email-code login, club setup,
    family sign-up with children, season approval by admins, co-admins, admin athlete
    register (basic athletics details, link to family), athlete logins, masquerade,
    PWA install, push subscription.

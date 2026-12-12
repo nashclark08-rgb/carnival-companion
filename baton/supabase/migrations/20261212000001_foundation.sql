@@ -12,13 +12,17 @@ create table public.clubs (
   name text not null check (length(name) between 2 and 120),
   timezone text not null default 'Australia/Sydney',
   photo_policy text,
+  -- Branding: the admin uploads a logo; colours drive the app theme.
+  logo_url text,
+  brand_primary text not null default '#111111' check (brand_primary ~ '^#[0-9a-fA-F]{6}$'),
+  brand_accent text not null default '#EBC54D' check (brand_accent ~ '^#[0-9a-fA-F]{6}$'),
   -- Athletes this age or older (in the current calendar year) may be given
   -- their own login by a parent.
   athlete_login_min_age int not null default 12 check (athlete_login_min_age between 8 and 18),
   created_at timestamptz not null default now()
 );
 
--- One row per adult account. Filled by a trigger on auth.users.
+-- One row per account (parent, admin or athlete). Filled by a trigger on auth.users.
 create table public.profiles (
   user_id uuid primary key references auth.users (id) on delete cascade,
   email text not null,
@@ -30,7 +34,7 @@ create type public.admin_role as enum ('owner', 'admin');
 
 create table public.club_admins (
   club_id uuid not null references public.clubs (id) on delete cascade,
-  user_id uuid not null references auth.users (id) on delete cascade,
+  user_id uuid not null references public.profiles (user_id) on delete cascade,
   role public.admin_role not null default 'admin',
   added_by uuid references auth.users (id) on delete set null,
   created_at timestamptz not null default now(),
@@ -72,7 +76,7 @@ create index on public.families (club_id);
 create table public.family_members (
   family_id uuid not null,
   club_id uuid not null,
-  user_id uuid not null references auth.users (id) on delete cascade,
+  user_id uuid not null references public.profiles (user_id) on delete cascade,
   created_at timestamptz not null default now(),
   primary key (family_id, user_id),
   unique (club_id, user_id), -- one family per person per club
@@ -115,7 +119,7 @@ create index on public.athletes (family_id);
 create table public.athlete_accounts (
   athlete_id uuid primary key references public.athletes (id) on delete cascade,
   club_id uuid not null references public.clubs (id) on delete cascade,
-  user_id uuid not null references auth.users (id) on delete cascade,
+  user_id uuid not null references public.profiles (user_id) on delete cascade,
   invited_by uuid references auth.users (id) on delete set null,
   created_at timestamptz not null default now(),
   unique (club_id, user_id)
