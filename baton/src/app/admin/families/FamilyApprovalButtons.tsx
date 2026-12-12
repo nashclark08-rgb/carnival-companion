@@ -9,14 +9,14 @@ export function FamilyApprovalButtons({ familyId, status }: { familyId: string; 
         <ActionForm action={decideFamily}>
           <input type="hidden" name="family_id" value={familyId} />
           <input type="hidden" name="status" value="approved" />
-          <button className="btn-primary min-h-9 px-3">Approve</button>
+          <button className="btn-primary min-h-11 px-3">Approve</button>
         </ActionForm>
       )}
       {status !== "rejected" && (
         <ActionForm action={decideFamily} confirm={status === "approved" ? "Remove this family's access for the season?" : undefined}>
           <input type="hidden" name="family_id" value={familyId} />
           <input type="hidden" name="status" value="rejected" />
-          <button className="btn-danger min-h-9 px-3">{status === "approved" ? "Revoke" : "Reject"}</button>
+          <button className="btn-danger min-h-11 px-3">{status === "approved" ? "Revoke" : "Reject"}</button>
         </ActionForm>
       )}
     </div>

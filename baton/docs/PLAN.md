@@ -143,6 +143,31 @@ Each stage ends deployable and usable.
 7. **Launch readiness**: privacy summary for the club committee, data retention and
    deletion, end-to-end tests, production deploy.
 
+## Requested additions (12 Dec 2026)
+
+Agreed with the owner; to be built in the stages noted.
+
+1. **Chat** (stage 4). Parents can chat in the app, which changes the original "parents
+   can't post to everyone" rule, so chat is an admin toggle per meet (and club-wide).
+   - Unread messages show a **red dot / count on the home-screen app icon** (App Badging
+     API: iPhone 16.4+ when installed to the home screen, Android Chrome), set when a
+     push arrives and cleared when read.
+   - Read vs unread is clear in the app: unread threads in bold with a dot, and a
+     "new messages" divider. Per-person read markers (`chat_reads.last_read_at`).
+   - Admins can delete messages and mute a person. Messages expire with the meet archive
+     unless kept. Data: `chat_threads`, `chat_messages`, `chat_reads`. Realtime via
+     Supabase Realtime.
+2. **Photo approval is a toggle** (stage 5). Admin setting "Tagged families must approve
+   photos", **off by default**. Off: a parent uploads, tagging is optional, and approved
+   club families see it straight away (like WhatsApp, but club-only). On: the original
+   rule (hidden until every tagged child's family approves). Either way, a family can ask
+   for a photo of their child to be taken down, and admins can remove any photo.
+3. **Profiles with a photo** (stage 1b, next). Each parent fills in a profile at sign-up:
+   name, optional mobile number (shown only to admins and to families they arrange
+   lifts or swaps with) and an optional profile photo. The thumbnail appears everywhere
+   that person shows up: chat, volunteer lists, lift offers, admin lists. Photos are
+   stored privately and visible to approved club families only.
+
 ## Open questions (defaults used until answered)
 
 1. **Child details**: store first name, last name, birth year and gender only (needed for

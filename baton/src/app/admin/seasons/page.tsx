@@ -31,7 +31,7 @@ export default async function Seasons() {
             </div>
             <ActionForm action={deleteSeason} confirm={`Delete ${s.name}? Its family approvals are deleted too.`}>
               <input type="hidden" name="id" value={s.id} />
-              <button className="text-sm text-red-700 underline">Delete</button>
+              <button className="inline-flex min-h-11 items-center px-1 text-sm text-red-700 underline">Delete</button>
             </ActionForm>
           </div>
         ))}

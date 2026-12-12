@@ -17,7 +17,7 @@ export default async function Pending() {
   const rejected = v.state.approval === "rejected";
   return (
     <ClubTheme club={v.club}>
-      <main className="mx-auto max-w-md space-y-5 px-4 py-12 text-center">
+      <main className="safe mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center space-y-5 text-center">
         <ClubLogo club={v.club} size={80} />
         <h1 className="text-2xl font-bold">
           {rejected ? "Not approved this season" : !v.state.season_id ? "Season not open yet" : "Waiting for approval"}
@@ -32,7 +32,7 @@ export default async function Pending() {
         {v.state.role === "parent" && (
           <a href="/family" className="btn-secondary">Check your family details</a>
         )}
-        <form action={signOut}><button className="text-sm text-muted underline">Sign out</button></form>
+        <form action={signOut}><button className="inline-flex min-h-11 items-center px-1 text-sm text-muted underline">Sign out</button></form>
       </main>
     </ClubTheme>
   );

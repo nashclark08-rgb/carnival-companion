@@ -49,7 +49,7 @@ export default async function Families() {
             <FamilyApprovalButtons familyId={f.id} status={f.status} />
             <ActionForm action={deleteFamily} confirm={`Delete ${f.name}? Their children stay in the athlete register, unlinked.`}>
               <input type="hidden" name="family_id" value={f.id} />
-              <button className="text-sm text-red-700 underline">Delete family</button>
+              <button className="inline-flex min-h-11 items-center px-1 text-sm text-red-700 underline">Delete family</button>
             </ActionForm>
           </div>
         </div>

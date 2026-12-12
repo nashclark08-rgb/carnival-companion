@@ -2,6 +2,8 @@ import { redirect } from "next/navigation";
 import { getViewer, isMasquerading } from "@/lib/viewer";
 import { createClient } from "@/lib/supabase/server";
 import { AppShell, PageTitle } from "@/components/AppShell";
+import { AdminShell } from "@/components/AdminShell";
+import { ClubTheme } from "@/components/ClubTheme";
 import { ActionForm } from "@/components/ActionForm";
 import { PushToggle } from "@/components/PushToggle";
 import { signOut } from "@/app/actions/auth";
@@ -28,7 +30,8 @@ export default async function Settings() {
     </>
   );
   if (v.view.kind === "none") {
-    return <main className="mx-auto max-w-2xl space-y-4 px-4 py-5">{content}</main>;
+    if (v.isAdmin) return <AdminShell club={v.club}>{content}</AdminShell>;
+    return <ClubTheme club={v.club}><main className="safe mx-auto max-w-2xl space-y-4 py-5">{content}</main></ClubTheme>;
   }
   return <AppShell viewer={v}>{content}</AppShell>;
 }

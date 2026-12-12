@@ -2,6 +2,7 @@ export type Club = {
   id: string;
   slug: string;
   name: string;
+  short_name: string | null;
   timezone: string;
   athlete_login_min_age: number;
   photo_policy: string | null;

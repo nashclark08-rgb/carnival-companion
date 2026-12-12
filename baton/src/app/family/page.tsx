@@ -53,7 +53,7 @@ export default async function FamilyPage() {
           <AthleteCard key={a.id} a={a}>
             {!readOnly && (
               <details className="pt-1">
-                <summary className="cursor-pointer text-sm font-medium text-accent-ink">Edit details</summary>
+                <summary className="flex min-h-11 cursor-pointer items-center text-sm font-medium text-accent-ink">Edit details</summary>
                 <ActionForm action={updateChild} className="mt-3 space-y-3">
                   <input type="hidden" name="id" value={a.id} />
                   <ChildFields a={a} showEvents />
@@ -74,7 +74,7 @@ export default async function FamilyPage() {
                   {!readOnly && (
                     <ActionForm action={revokeAthleteLogin} className="inline" confirm={`Remove ${a.first_name}'s login?`}>
                       <input type="hidden" name="athlete_id" value={a.id} />
-                      <button className="ml-2 text-red-700 underline">Remove</button>
+                      <button className="ml-2 inline-flex min-h-11 items-center px-1 text-red-700 underline">Remove</button>
                     </ActionForm>
                   )}
                 </>
@@ -84,7 +84,7 @@ export default async function FamilyPage() {
                   {!readOnly && (
                     <ActionForm action={revokeAthleteLogin} className="inline">
                       <input type="hidden" name="athlete_id" value={a.id} />
-                      <button className="ml-2 text-red-700 underline">Cancel</button>
+                      <button className="ml-2 inline-flex min-h-11 items-center px-1 text-red-700 underline">Cancel</button>
                     </ActionForm>
                   )}
                 </>
@@ -106,7 +106,7 @@ export default async function FamilyPage() {
 
       {!readOnly && athletes.length < 10 && (
         <details className="card">
-          <summary className="cursor-pointer font-medium">+ Add a child</summary>
+          <summary className="flex min-h-11 cursor-pointer items-center font-medium">+ Add a child</summary>
           <ActionForm action={addChild} className="mt-3 space-y-3" resetOnSuccess>
             <ChildFields />
             <button className="btn-primary">Add child</button>
@@ -126,7 +126,7 @@ export default async function FamilyPage() {
             {!readOnly && (
               <ActionForm action={cancelPartnerInvite}>
                 <input type="hidden" name="id" value={i.id} />
-                <button className="text-red-700 underline">Cancel</button>
+                <button className="inline-flex min-h-11 items-center px-1 text-red-700 underline">Cancel</button>
               </ActionForm>
             )}
           </div>

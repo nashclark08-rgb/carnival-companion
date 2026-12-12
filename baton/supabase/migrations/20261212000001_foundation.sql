@@ -10,6 +10,8 @@ create table public.clubs (
   id uuid primary key default gen_random_uuid(),
   slug text not null unique check (slug ~ '^[a-z0-9-]{2,40}$'),
   name text not null check (length(name) between 2 and 120),
+  -- Shown in the phone header, where the full name doesn't fit.
+  short_name text check (short_name is null or length(short_name) <= 24),
   timezone text not null default 'Australia/Sydney',
   photo_policy text,
   -- Branding: the admin uploads a logo; colours drive the app theme.

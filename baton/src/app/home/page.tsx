@@ -1,6 +1,7 @@
 import { requireMemberView, athletesInView } from "@/lib/data";
 import { AppShell, PageTitle } from "@/components/AppShell";
 import { AthleteCard } from "@/components/AthleteCard";
+import { InstallPrompt } from "@/components/InstallPrompt";
 
 export default async function Home() {
   const v = await requireMemberView();
@@ -10,6 +11,8 @@ export default async function Home() {
   return (
     <AppShell viewer={v}>
       <PageTitle sub={v.view.kind === "athlete" ? "Athlete view" : "Your athletes"}>{title}</PageTitle>
+
+      {!(v.view.kind !== "none" && v.view.masquerade) && <InstallPrompt />}
 
       <section className="card border-accent bg-accent-soft">
         <h2 className="font-semibold">Meets</h2>

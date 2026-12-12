@@ -16,10 +16,32 @@
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
 }
 
+html {
+  background: var(--color-surface);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   background: var(--color-surface);
   color: var(--color-ink);
   -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none; /* no rubber-band gap under the fixed bars */
+}
+
+/* Remove the double-tap-to-zoom delay on controls. */
+a, button, input, select, textarea, label, summary {
+  touch-action: manipulation;
+}
+
+summary::-webkit-details-marker { display: none; }
+
+/* Full-screen pages without the app bars: keep clear of notch and home indicator. */
+@utility safe {
+  padding-top: max(1.25rem, env(safe-area-inset-top));
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
 }
 
 @utility card {

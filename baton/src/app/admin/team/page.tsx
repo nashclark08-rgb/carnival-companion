@@ -28,7 +28,7 @@ export default async function Team() {
               {isOwner && a.role !== "owner" && (
                 <ActionForm action={removeAdmin} confirm="Remove this admin?">
                   <input type="hidden" name="user_id" value={a.user_id} />
-                  <button className="text-sm text-red-700 underline">Remove</button>
+                  <button className="inline-flex min-h-11 items-center px-1 text-sm text-red-700 underline">Remove</button>
                 </ActionForm>
               )}
             </div>
@@ -39,7 +39,7 @@ export default async function Team() {
             <p className="text-muted">{i.email} <span className="text-sm">(invited, not signed in yet)</span></p>
             <ActionForm action={cancelAdminInvite}>
               <input type="hidden" name="id" value={i.id} />
-              <button className="text-sm text-red-700 underline">Cancel</button>
+              <button className="inline-flex min-h-11 items-center px-1 text-sm text-red-700 underline">Cancel</button>
             </ActionForm>
           </div>
         ))}

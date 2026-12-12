@@ -8,7 +8,7 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "Baton",
   description: "Meet-day info for club families",
-  appleWebApp: { capable: true, title: "Baton", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Baton", statusBarStyle: "black-translucent" },
   icons: { apple: "/icons/apple-touch-icon.png" },
 };
 

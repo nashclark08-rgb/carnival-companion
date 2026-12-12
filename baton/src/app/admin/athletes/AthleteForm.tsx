@@ -32,7 +32,7 @@ export function AthleteForm({ a, families }: { a?: Athlete; families: { id: stri
       {a && (
         <ActionForm action={adminDeleteAthlete} confirm={`Delete ${a.first_name} ${a.last_name} from the club?`}>
           <input type="hidden" name="id" value={a.id} />
-          <button className="text-sm text-red-700 underline">Delete athlete</button>
+          <button className="inline-flex min-h-11 items-center px-1 text-sm text-red-700 underline">Delete athlete</button>
         </ActionForm>
       )}
     </div>

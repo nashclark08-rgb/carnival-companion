@@ -23,6 +23,8 @@ security, Auth, Storage) · Web Push (VAPID) · hosted on Vercel.
   seasons, club name, colours and logo upload
 - **View as** (masquerade): admin sees Baton as any family or athlete, read-only
 - Installable PWA with the club logo as app icon; push notification opt-in and test
+- Phone-first: bottom tab bar, notch and home-indicator safe areas, install prompt
+  (Android one-tap, iPhone Share → Add to Home Screen steps), 44px tap targets
 
 Next: stage 2 (meets, program, timetable, announcements, scratches, running late).
 
@@ -46,6 +48,8 @@ arrive in the local test inbox at http://127.0.0.1:54324.
 ```bash
 ./scripts/test-db.sh        # access rules: 40 checks against a throwaway Postgres
 node e2e/stage1.mjs         # full browser walk-through (needs supabase start + app on :3000)
+node e2e/mobile.mjs         # every screen on iPhone SE / 15 Pro Max, Pixel 7, Galaxy S9+:
+                            # no sideways scroll, nothing under the tab bar, 44px tap targets
 ```
 
 ## Going live

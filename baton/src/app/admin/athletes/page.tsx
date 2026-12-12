@@ -23,14 +23,14 @@ export default async function Athletes() {
       </PageTitle>
 
       <details className="card">
-        <summary className="cursor-pointer font-semibold">+ Add an athlete</summary>
+        <summary className="flex min-h-11 cursor-pointer items-center font-semibold">+ Add an athlete</summary>
         <div className="mt-3"><AthleteForm families={families ?? []} /></div>
       </details>
 
       <div className="space-y-2">
         {list.map((a) => (
           <details key={a.id} className="card">
-            <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1">
+            <summary className="flex min-h-11 cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1">
               <span className="font-medium">{a.first_name} {a.last_name}</span>
               {a.age_group && <span className="badge bg-accent text-on-accent">{a.age_group}</span>}
               <span className="text-sm text-muted">

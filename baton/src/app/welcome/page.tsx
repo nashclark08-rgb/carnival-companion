@@ -11,7 +11,7 @@ export default async function Welcome() {
   if (v.state.family_id || v.state.athlete_id) redirect("/");
   return (
     <ClubTheme club={v.club}>
-      <main className="mx-auto max-w-lg space-y-5 px-4 py-8">
+      <main className="safe mx-auto max-w-lg space-y-5">
         <div className="flex items-center gap-3">
           <ClubLogo club={v.club} size={56} />
           <div>
@@ -25,7 +25,7 @@ export default async function Welcome() {
         </div>
         <FamilySetupForm defaultSurname="" />
         <form action={signOut}>
-          <button className="text-sm text-muted underline">Sign out ({v.email})</button>
+          <button className="inline-flex min-h-11 items-center px-1 text-sm text-muted underline">Sign out ({v.email})</button>
         </form>
       </main>
     </ClubTheme>

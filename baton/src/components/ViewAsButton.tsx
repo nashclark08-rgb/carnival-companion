@@ -5,7 +5,7 @@ export function ViewAsButton({ target, label }: { target: `family:${string}` | `
   return (
     <form action={startViewAs}>
       <input type="hidden" name="target" value={target} />
-      <button className="btn-secondary min-h-9 px-3 text-xs">{label ?? "View as"}</button>
+      <button className="btn-secondary min-h-11 px-3 text-xs">{label ?? "View as"}</button>
     </form>
   );
 }

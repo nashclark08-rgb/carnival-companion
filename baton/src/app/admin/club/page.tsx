@@ -26,7 +26,7 @@ export default async function ClubSettings() {
         <p className="text-xs text-muted">PNG, JPG or WebP, square, at least 512 × 512 px, under 2 MB. It is shown as a circle.</p>
         {c.logo_url && (
           <ActionForm action={resetLogo}>
-            <button className="text-sm text-muted underline">Go back to the default logo</button>
+            <button className="inline-flex min-h-11 items-center px-1 text-sm text-muted underline">Go back to the default logo</button>
           </ActionForm>
         )}
       </section>
