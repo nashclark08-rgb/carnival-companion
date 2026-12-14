@@ -30,18 +30,16 @@ Next: stage 2 (meets, program, timetable, announcements, scratches, running late
 
 ## Local development
 
-Needs Node 20+ and Docker.
+Needs Node 20+ and Docker Desktop (open and running). From the `baton` folder:
 
 ```bash
-npm install
-npx supabase start          # local Postgres, Auth, Storage and a test inbox
-cp .env.example .env.local  # then fill in from `npx supabase status`
-npx web-push generate-vapid-keys   # put the keys in .env.local
-npm run dev
+npm run setup     # first time: installs, starts the local database, writes .env.local, starts the app
+npm run dev       # every time after that (with Docker open)
 ```
 
 Sign in at http://localhost:3000 as `nat@example.com` (the seeded owner). Sign-in codes
-arrive in the local test inbox at http://127.0.0.1:54324.
+arrive in the local test inbox at http://127.0.0.1:54324. Stop the database with
+`npx supabase stop`.
 
 ## Tests
 
